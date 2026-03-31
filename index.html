@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eagle Eye Business Services | Premier Chartered Accountants in Pune</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --primary: #0A192F;         /* Deep Navy */
+            --primary-light: #172A45;
+            --accent: #D4AF37;          /* Premium Gold */
+            --accent-hover: #F3E5AB;
+            --secondary: #2563EB;       /* Modern Blue */
+            --bg-light: #F8FAFC;        /* Slate 50 */
+            --bg-white: #FFFFFF;
+            --text-dark: #0F172A;
+            --text-muted: #475569;
+            --border-color: #E2E8F0;
+            
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.05);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, .serif { font-family: 'Playfair Display', serif; color: var(--primary); }
+        .section-title { text-align: center; margin-bottom: 4rem; max-width: 800px; margin-inline: auto; }
+        .section-title h2 { font-size: 2.8rem; margin-bottom: 1rem; line-height: 1.2; }
+        .section-title p { color: var(--text-muted); font-size: 1.1rem; }
+        .badge-text { color: var(--secondary); font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        section { padding: 7rem 0; }
+
+        /* --- TOP BAR --- */
+        .top-bar { background: var(--primary); color: white; padding: 0.5rem 0; font-size: 0.85rem; }
+        .top-bar-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        .top-info { display: flex; gap: 2rem; }
+        .top-info span { display: flex; align-items: center; gap: 0.5rem; color: #cbd5e1; }
+        .top-info i { color: var(--accent); }
+
+        /* --- MAIN NAV --- */
+        nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); transition: var(--transition); }
+        nav.scrolled { padding: 0.5rem 0; box-shadow: var(--shadow-sm); }
+        .nav-inner { padding: 1.25rem 5%; display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        
+        .logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; background: var(--primary); color: var(--accent); font-size: 1.8rem; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); line-height: 1.1; }
+        .logo-sub { font-family: 'Plus Jakarta Sans', sans-serif; display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--secondary); }
+        
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: var(--transition); border: none; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--secondary); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(37,99,235,0.2); color: white; }
+        .btn-accent { background: var(--accent); color: var(--primary); }
+        .btn-accent:hover { background: var(--accent-hover); transform: translateY(-3px); }
+
+        /* --- HERO --- */
+        .hero { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); position: relative; overflow: hidden; padding: 2rem 0; }
+        
+        .hero-container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center; position: relative; z-index: 1; margin: 0 auto; max-width: 1400px; padding: 0 5%; width: 100%; }
+        
+        .hero-content { padding-right: 0; }
+        .hindi { font-size: 1.6rem; color: var(--secondary); font-weight: 700; margin-bottom: 1rem; font-family: 'Plus Jakarta Sans', sans-serif;}
+        .hero h1 { font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.15; margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 600px; }
+        .hero-buttons { display: flex; gap: 1rem; }
+        
+        .hero-image { position: relative; display: flex; justify-content: flex-end; }
+        .image-wrapper { position: relative; width: 95%; }
+        .image-wrapper img { width: 100%; height: 550px; object-fit: cover; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); border: 8px solid white; }
+        .experience-badge { position: absolute; bottom: 40px; left: -50px; background: var(--primary); padding: 1.5rem 2rem; border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 1.25rem; z-index: 2; border: 4px solid white; }
+        .experience-badge h3 { font-size: 3rem; color: var(--accent); line-height: 1; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .experience-badge p { font-weight: 600; color: white; line-height: 1.2; font-size: 0.95rem; }
+
+        /* --- FIRM OVERVIEW --- */
+        .overview { background: var(--bg-white); }
+        .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: stretch; }
+        .overview-image { display: flex; align-items: center; height: 100%; }
+        .overview-text { display: flex; flex-direction: column; justify-content: center; }
+        .overview-text h2 { font-size: 2.8rem; margin-bottom: 1.5rem; line-height: 1.2; }
+        .overview-text p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        .overview-stats { display: flex; gap: 3rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color); }
+        .stat h4 { font-size: 2.5rem; color: var(--secondary); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;}
+        .stat p { font-weight: 700; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- COMPREHENSIVE SERVICES --- */
+        .services { background: var(--bg-light); }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .service-card { background: var(--bg-white); padding: 3rem 2.5rem; border-radius: var(--radius); border: 1px solid var(--border-color); transition: var(--transition); position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--secondary); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .service-card:hover::before { transform: scaleX(1); }
+        
+        .service-icon { width: 65px; height: 65px; background: rgba(37,99,235,0.1); color: var(--secondary); font-size: 2rem; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); margin-bottom: 2rem; }
+        .service-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary); }
+        .service-card p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1rem; }
+        .service-card ul { list-style: none; margin-bottom: 2rem; }
+        .service-card ul li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; color: var(--text-dark); font-size: 0.95rem; font-weight: 500; }
+        .service-card ul li i { color: var(--accent); }
+
+        /* --- WHY CHOOSE US (Bento Grid) --- */
+        .why-us { background: var(--primary); color: white; }
+        .why-us .section-title h2, .why-us .section-title p { color: var(--bg-white); opacity: 0.9; }
+        .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(250px, auto); gap: 1.5rem; }
+        .bento-card { background: var(--primary-light); padding: 3rem; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.05); }
+        .bento-card.wide { grid-column: span 2; }
+        .bento-card.tall { grid-row: span 2; }
+        .bento-icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 1.5rem; }
+        .bento-card h3 { color: white; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; margin-bottom: 1rem; }
+        .bento-card p { color: #94A3B8; font-size: 1.05rem; }
+
+        /* --- HOW WE WORK --- */
+        .process { background: var(--bg-white); }
+        .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+        .step { text-align: center; position: relative; }
+        .step-number { width: 80px; height: 80px; background: var(--bg-light); border: 2px solid var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: var(--secondary); margin: 0 auto 2rem; position: relative; z-index: 2; transition: var(--transition); }
+        .step:hover .step-number { background: var(--secondary); color: white; border-color: var(--secondary); }
+        .step::after { content: ''; position: absolute; top: 40px; left: 50%; width: 100%; height: 2px; background: dashed 2px var(--border-color); z-index: 1; }
+        .step:last-child::after { display: none; }
+        .step h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 1rem; font-size: 1.25rem; }
+        .step p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- FAQ SECTION --- */
+        .faq { background: var(--bg-light); padding: 8rem 0; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        details { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: var(--radius); margin-bottom: 1rem; padding: 1.5rem; transition: var(--transition); }
+        details[open] { border-color: var(--secondary); box-shadow: var(--shadow-sm); }
+        summary { font-weight: 700; font-size: 1.1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--primary); }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-size: 1.5rem; color: var(--secondary); font-weight: 300; transition: transform 0.3s; }
+        details[open] summary::after { content: '−'; transform: rotate(180deg); }
+        .faq-content { padding-top: 1rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* --- CTA BANNER --- */
+        .cta-banner { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; padding: 6rem 0; text-align: center; }
+        .cta-banner h2 { color: white; font-size: 3rem; margin-bottom: 1.5rem; }
+        .cta-banner p { font-size: 1.25rem; color: rgba(255,255,255,0.9); margin-bottom: 2.5rem; max-width: 600px; margin-inline: auto; }
+
+        /* --- CONTACT & LOCATION (Detailed) --- */
+        .contact { background: var(--bg-white); }
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; background: var(--bg-light); padding: 1rem; border-radius: 20px; border: 1px solid var(--border-color); }
+        
+        .contact-details { padding: 4rem; }
+        .contact-details h2 { font-size: 2.8rem; margin-bottom: 1rem; }
+        .contact-details > p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 3rem; }
+        
+        .info-card { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem; background: var(--bg-white); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border-color); }
+        .info-icon { width: 50px; height: 50px; background: rgba(37,99,235,0.1); color: var(--secondary); font-size: 1.5rem; display: flex; justify-content: center; align-items: center; border-radius: 8px; flex-shrink: 0; }
+        .info-card h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .info-card p, .info-card a { color: var(--text-muted); font-size: 0.95rem; text-decoration: none; }
+        .info-card a:hover { color: var(--secondary); }
+
+        .form-side { background: var(--bg-white); padding: 4rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit; font-size: 1rem; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+        .map-section { height: 500px; width: 100%; }
+
+        /* --- MEGA FOOTER --- */
+        footer { background: var(--primary); color: white; padding: 6rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+        
+        .f-brand p { color: #94A3B8; margin: 1.5rem 0; font-size: 1rem; max-width: 350px; }
+        .f-socials { display: flex; gap: 1rem; }
+        .f-socials a { width: 40px; height: 40px; background: var(--primary-light); color: white; display: flex; justify-content: center; align-items: center; border-radius: 50%; transition: var(--transition); }
+        .f-socials a:hover { background: var(--secondary); transform: translateY(-3px); }
+
+        .f-title { font-family: 'Plus Jakarta Sans', sans-serif; color: white; font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 700; }
+        .f-links { list-style: none; }
+        .f-links li { margin-bottom: 0.8rem; }
+        .f-links a { color: #94A3B8; text-decoration: none; transition: var(--transition); }
+        .f-links a:hover { color: var(--accent); padding-left: 5px; }
+
+        .newsletter p { color: #94A3B8; margin-bottom: 1rem; }
+        .news-box { display: flex; background: var(--primary-light); border-radius: 50px; padding: 0.5rem; }
+        .news-box input { background: transparent; border: none; padding: 0.5rem 1rem; color: white; outline: none; width: 100%; }
+        .news-box button { background: var(--secondary); color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 50px; cursor: pointer; font-weight: 600; }
+
+        .f-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; color: #64748B; font-size: 0.9rem; }
+        .f-bottom-links { display: flex; gap: 1.5rem; }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1200px) {
+            .bento-grid { grid-template-columns: repeat(2, 1fr); }
+            .bento-card.wide { grid-column: span 1; }
+        }
+        @media (max-width: 992px) {
+            .top-bar { display: none; }
+            .hero-container { grid-template-columns: 1fr; }
+            .overview-grid, .contact-wrap { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-steps { grid-template-columns: repeat(2, 1fr); gap: 4rem 2rem; }
+            .step::after { display: none; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .bento-grid, .footer-grid, .process-steps { grid-template-columns: 1fr; }
+            .experience-badge { bottom: -2rem; left: 1rem; padding: 1.5rem; }
+            .f-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .form-side, .contact-details { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-info">
+                <span><i class="ph-fill ph-clock"></i> Mon-Sat: 9:00 AM - 6:00 PM</span>
+                <span><i class="ph-fill ph-map-pin"></i> Sancheti Eves Garden Society, Pune</span>
+            </div>
+            <div class="top-info">
+                <span><i class="ph-fill ph-envelope"></i> contact@eagleeyebusiness.in</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="ph-fill ph-scales"></i></div>
+                <div>
+                    <div class="logo-text">Eagle Eye</div>
+                    <span class="logo-sub">Business Services</span>
+                </div>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#about">About Firm</a>
+                <a href="#services">Our Services</a>
+                <a href="#process">How We Work</a>
+                <a href="#faq">FAQ</a>
+            </div>
+
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <a href="tel:07276216751" class="btn btn-outline" style="border: 2px solid var(--border-color); color: var(--primary); padding: 0.6rem 1.5rem;"><i class="ph-bold ph-phone"></i> 072762 16751</a>
+                <a href="#contact" class="btn btn-primary">Free Consultation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content reveal">
+                <span class="badge-text"><i class="ph-fill ph-check-verified"></i> Government Certified Chartered Accountants</span>
+                <div class="hindi">ईगल आई बिजनेस सर्विसेज</div>
+                <h1>Your Financial Success, Audited & Secured.</h1>
+                <p>We are a premier Chartered Accountancy firm in Pune, offering meticulous tax advisory, statutory auditing, and comprehensive corporate compliance for growing Indian businesses.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Book Strategy Session</a>
+                    <a href="#services" class="btn btn-accent" style="background: white; border: 1px solid var(--border-color);">Explore Services</a>
+                </div>
+            </div>
+            <div class="hero-image reveal" style="transition-delay: 0.2s;">
+                <div class="image-wrapper">
+                    <img src="https://images.pexels.com/photos/8297031/pexels-photo-8297031.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Chartered Accountant at Work">
+                    <div class="experience-badge">
+                        <h3>15+</h3>
+                        <p>Years of <br>Trusted<br>Excellence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIRM OVERVIEW -->
+    <section id="about" class="overview">
+        <div class="container overview-grid">
+            <div class="overview-image reveal">
+                <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Corporate Business Alliance" style="width: 100%; height: 100%; min-height: 450px; object-fit: cover; border-radius: 20px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);">
+            </div>
+            <div class="overview-text reveal" style="transition-delay: 0.2s;">
+                <span class="badge-text">About The Firm</span>
+                <h2>Precision in Numbers. Clarity in Business.</h2>
+                <p>Eagle Eye Business Services was founded on a simple principle: to provide uncompromising financial accuracy and strategic foresight to businesses in Maharashtra.</p>
+                <p>We move beyond traditional bookkeeping. We act as your external CFOs, ensuring every rupee is accounted for, taxes are optimized legally, and your corporate entity complies with all Indian statutory laws.</p>
+                
+                <div class="overview-stats">
+                    <div class="stat">
+                        <h4>100%</h4>
+                        <p>Regulatory Compliance</p>
+                    </div>
+                    <div class="stat">
+                        <h4>500+</h4>
+                        <p>MSME Clients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILED SERVICES -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge-text">What We Do</span>
+                <h2>Comprehensive Financial & Advisory Services</h2>
+                <p>End-to-end accounting solutions designed to scale with your specific business model.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- 1 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="ph-fill ph-receipt"></i></div>
+                    <h3>Income Tax & TDS</h3>
+                    <p>Complete management of direct taxes. We ensure timely filing, accurate calculations, and strategic advisory to prevent notices.</p>
+                    <ul>
+                        <li><i class="ph-bold ph-check-circle"></i> Corporate Tax Returns</li>
+                        <li><i class="ph-bold ph-check-circle"></i> TDS & TCS Returns</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Tax Planning & Strategy</li>
+                    </ul>
+                </div>
+
+                <!-- 2 -->
+                <div class="service-card reveal" style="transition-delay: 0.1s;">
+                    <div class="service-icon"><i class="ph-fill ph-percent"></i></div>
+                    <h3>GST Registration & Returns</h3>
+                    <p>Navigate the complex GST ecosystem effortlessly. We handle your entire indirect tax compliance lifecycle month over month.</p>
+                    <ul>
+                        <li><i class="ph-bold ph-check-circle"></i> New GST Registration</li>
+                        <li><i class="ph-bold ph-check-circle"></i> GSTR-1, 3B, 9 & 9C Filing</li>
+                        <li><i class="ph-bold ph-check-circle"></i> GST Audit & Assessments</li>
+                    </ul>
+                </div>
+
+                <!-- 3 -->
+                <div class="service-card reveal" style="transition-delay: 0.2s;">
+                    <div class="service-icon"><i class="ph-fill ph-file-search"></i></div>
+                    <h3>Auditing & Assurance</h3>
+                    <p>Independent verification of your financial statements. We build stakeholder trust through transparent statutory auditing processes.</p>
+                    <ul>
+                        <li><i class="ph-bold ph-check-circle"></i> Statutory Audits (Companies Act)</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Tax Audits (Income Tax Act)</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Internal & Forensic Audits</li>
+                    </ul>
+                </div>
+
+                <!-- 4 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="ph-fill ph-buildings"></i></div>
+                    <h3>Company Incorporation</h3>
+                    <p>Launch your startup the right way. We manage the entire legal process of establishing your corporate entity in India.</p>
+                    <ul>
+                        <li><i class="ph-bold ph-check-circle"></i> Private Limited / LLP Reg.</li>
+                        <li><i class="ph-bold ph-check-circle"></i> MSME (Udyam) Registration</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Trademarks & Licenses</li>
+                    </ul>
+                </div>
+
+                <!-- 5 -->
+                <div class="service-card reveal" style="transition-delay: 0.1s;">
+                    <div class="service-icon"><i class="ph-fill ph-currency-inr"></i></div>
+                    <h3>CFO & Advisory Services</h3>
+                    <p>Virtual CFO services to guide your financial growth trajectory, manage cash flows, and secure funding pipelines.</p>
+                    <ul>
+                        <li><i class="ph-bold ph-check-circle"></i> Financial Modeling</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Budgeting & Forecasting</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Investor Pitch Preparation</li>
+                    </ul>
+                </div>
+
+                <!-- 6 -->
+                <div class="service-card reveal" style="transition-delay: 0.2s;">
+                    <div class="service-icon"><i class="ph-fill ph-books"></i></div>
+                    <h3>Accounting & Bookkeeping</h3>
+                    <p>Maintain pristine ledgers. We manage your day-to-day accounts using cloud-based accounting software ensuring accuracy.</p>
+                    <ul>
+                        <li><i class="ph-bold ph-check-circle"></i> End-to-end Bookkeeping</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Bank Reconciliations</li>
+                        <li><i class="ph-bold ph-check-circle"></i> Payroll Management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US BENTO -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge-text" style="color: var(--accent);">Our Differentiator</span>
+                <h2>Why Businesses Trust Eagle Eye</h2>
+                <p>We blend traditional accounting values with modern efficiency.</p>
+            </div>
+            
+            <div class="bento-grid">
+                <div class="bento-card wide reveal">
+                    <i class="ph-fill ph-shield-check bento-icon"></i>
+                    <h3>Absolute Data Confidentiality</h3>
+                    <p>Your financial data is completely secure. We utilize bank-grade encryption and strict internal NDAs to ensure your business operations remain entirely confidential.</p>
+                </div>
+                
+                <div class="bento-card reveal" style="transition-delay: 0.1s;">
+                    <i class="ph-fill ph-lightning bento-icon"></i>
+                    <h3>Rapid Turnaround</h3>
+                    <p>We don't wait for deadlines. Our proactive approach ensures filings are done weeks before portals crash.</p>
+                </div>
+
+                <div class="bento-card reveal" style="transition-delay: 0.2s;">
+                    <i class="ph-fill ph-users-three bento-icon"></i>
+                    <h3>Dedicated Manager</h3>
+                    <p>You get a single-point-of-contact senior CA who acts as your personalized financial guardian.</p>
+                </div>
+                
+                <div class="bento-card wide reveal">
+                    <i class="ph-fill ph-laptop bento-icon"></i>
+                    <h3>Tech-Driven Portal</h3>
+                    <p>Say goodbye to emailing Excel sheets. We provide a proprietary cloud portal where you can upload documents safely, track status, and view analytics dashboards 24/7.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW WE WORK -->
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge-text">Methodology</span>
+                <h2>Our Seamless Onboarding Process</h2>
+                <p>We make migrating your accounts or starting fresh completely frictionless.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="step reveal">
+                    <div class="step-number">1</div>
+                    <h3>Discovery Call</h3>
+                    <p>We analyze your business model, current compliance status, and financial goals.</p>
+                </div>
+                <div class="step reveal" style="transition-delay: 0.1s;">
+                    <div class="step-number">2</div>
+                    <h3>Strategy Blueprint</h3>
+                    <p>We architect a customized tax saving and compliance calendar tailored to your needs.</p>
+                </div>
+                <div class="step reveal" style="transition-delay: 0.2s;">
+                    <div class="step-number">3</div>
+                    <h3>Portal Integration</h3>
+                    <p>You get onboarded onto our secure cloud platform for easy document exchanges.</p>
+                </div>
+                <div class="step reveal" style="transition-delay: 0.3s;">
+                    <div class="step-number">4</div>
+                    <h3>Proactive Execution</h3>
+                    <p>We handle all filings, audits, and bookkeeping while you focus on scaling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="faq">
+        <div class="container faq-container">
+            <div class="section-title reveal">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <details class="reveal" open>
+                <summary>How is Eagle Eye different from my current accountant?</summary>
+                <div class="faq-content">We act proactively, not reactively. Instead of just filing taxes at the last minute, we provide year-round strategic consulting, utilize cloud technologies for transparency, and act as your outsourced CFO to actively help your business grow.</div>
+            </details>
+            
+            <details class="reveal">
+                <summary>Do you cater to startups and new registrations?</summary>
+                <div class="faq-content">Yes, absolutely. We guide founders through the entire incorporation process (Pvt Ltd, LLP), obtain GST and MSME registrations, and set up the initial accounting frameworks required for compliance and future funding.</div>
+            </details>
+
+            <details class="reveal">
+                <summary>Are your services physically restricted to Pune?</summary>
+                <div class="faq-content">While our headquarters are in Hadapsar, Pune, our cloud-based infrastructure allows us to flawlessly serve clients across Maharashtra and India. All documents and meetings can be handled virtually with bank-grade security.</div>
+            </details>
+            
+            <details class="reveal">
+                <summary>Do you help with old tax notices and litigations?</summary>
+                <div class="faq-content">Yes. Our senior Chartered Accountants have deep expertise in resolving complex Income Tax and GST notices, assessments, and appeals with the respective departments.</div>
+            </details>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container reveal">
+            <h2>Ready to optimize your business finances?</h2>
+            <p>Join hundreds of businesses in Pune that trust Eagle Eye Business Services for their taxation and auditing needs.</p>
+            <a href="#contact" class="btn btn-primary" style="background: white; color: var(--primary);">Schedule a Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- CONTACT & LOCATION -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrap">
+                <!-- Details -->
+                <div class="contact-details reveal">
+                    <span class="badge-text">Get In Touch</span>
+                    <h2>Contact Our Office</h2>
+                    <p>We are available to answer your queries and discuss your financial needs.</p>
+                    
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph-fill ph-map-pin"></i></div>
+                        <div>
+                            <h4>Headquarters</h4>
+                            <p>Flat No 905, C-Wing, Sancheti Eves Garden Society<br>Opp. Orbis School, Kirtane Baugh, Keshav Nagar<br>Hadapsar, Pune, Maharashtra 411036</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph-fill ph-phone-call"></i></div>
+                        <div>
+                            <h4>Contact Numbers</h4>
+                            <a href="tel:07276216751" style="display: block; font-weight: 600; font-size: 1.1rem; color: var(--primary); margin-bottom: 0.2rem;">072762 16751</a>
+                            <p>Mon-Sat: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="ph-fill ph-navigation-arrow"></i></div>
+                        <div>
+                            <h4>Google Maps Plus Code</h4>
+                            <p style="font-family: monospace; font-size: 1.1rem; color: var(--primary); font-weight: 600;">GWFJ+8M Pune, Maharashtra</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="form-side reveal" style="transition-delay: 0.2s;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 2rem;">Send a Message</h3>
+                    <form onsubmit="event.preventDefault(); alert('Form submitted successfully. We will contact you soon!');">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+91" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Required</label>
+                            <input type="text" placeholder="e.g. GST Registration, Audit">
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea rows="4" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULL WIDTH MAP -->
+    <div class="map-section">
+        <iframe 
+            width="100%" height="100%" frameborder="0" style="border:0;" 
+            src="https://maps.google.com/maps?q=Eagle%20Eye%20Business%20Services,%20Sancheti%20Eves%20Garden%20Society,%20Pune&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- MEGA FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="f-brand">
+                    <div class="logo-text" style="color: white; font-size: 1.8rem;">
+                        Eagle Eye <br><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 0.9rem; color: var(--accent);">ईगल आई बिजनेस सर्विसेज</span>
+                    </div>
+                    <p>Pune's leading Chartered Accountancy firm delivering uncompromising compliance and financial strategy.</p>
+                    <div class="f-socials">
+                        <a href="#"><i class="ph-fill ph-linkedin-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-twitter-logo"></i></a>
+                        <a href="#"><i class="ph-fill ph-facebook-logo"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="f-title">Quick Links</h4>
+                    <ul class="f-links">
+                        <li><a href="#about">About Firm</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#process">How it Works</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="f-title">Services</h4>
+                    <ul class="f-links">
+                        <li><a href="#">Income Tax Setup</a></li>
+                        <li><a href="#">GST Management</a></li>
+                        <li><a href="#">Statutory Audit</a></li>
+                        <li><a href="#">Startup India Reg</a></li>
+                    </ul>
+                </div>
+
+                <div class="newsletter">
+                    <h4 class="f-title">Subscribe to Tax Updates</h4>
+                    <p>Get the latest Indian tax laws and compliance reminders delivered to your inbox.</p>
+                    <div class="news-box">
+                        <input type="email" placeholder="Email address...">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="f-bottom">
+                <p>&copy; 2026 Eagle Eye Business Services. All Rights Reserved.</p>
+                <div class="f-bottom-links">
+                    <a href="#" style="color: inherit; text-decoration: none;">Privacy Policy</a>
+                    <a href="#" style="color: inherit; text-decoration: none;">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SKILLS EXECUTION SCRIPTS -->
+    <script>
+        // Smooth Sticky Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Intersection Observer for scroll animations (From UI Skills)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
